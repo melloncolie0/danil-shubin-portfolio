@@ -113,7 +113,11 @@ function setupFilm(film) {
   function mount() {
     if (mounted || clip) return;
     mounted = true;
-    poster = createPoster(board, sync);
+    poster = createPoster(board, () => {
+      // The first draw compiles the artwork, so do it before the film is on screen.
+      if (!visible && !expanded()) paint();
+      sync();
+    });
     resize();
     new ResizeObserver(resize).observe(board);
   }
@@ -122,6 +126,15 @@ function setupFilm(film) {
     if (visible) mount();
     sync();
   }).observe(cover);
+  if (!clip) {
+    const early = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      early.disconnect();
+      if ('requestIdleCallback' in window) requestIdleCallback(mount, {timeout: 1500});
+      else setTimeout(mount, 200);
+    }, {rootMargin: '200% 0px'});
+    early.observe(cover);
+  }
 
   function expand(event) {
     focusTarget = event.currentTarget;

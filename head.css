@@ -8,21 +8,24 @@ html[data-motion="off"] .assistant-avatar{opacity:1;transform:none;animation:non
 @keyframes portrait-fallback{from{opacity:0;transform:translate3d(0,36px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 .assistant-avatar:focus-visible{outline:1px solid #fff}
 .assistant-avatar canvas,.assistant-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.assistant-avatar canvas{opacity:0;transition:opacity .25s ease}
+.assistant-avatar canvas{transform-origin:100% 100%;opacity:0;transition:opacity .25s ease}
 .assistant-avatar img{opacity:1;transition:opacity .25s ease}
 .assistant-avatar canvas[data-ready="true"]{opacity:1}
 .assistant-avatar:has(canvas[data-ready="true"]) img{opacity:0}
 html[data-motion="off"] .assistant-avatar canvas,html[data-motion="off"] .assistant-avatar img{transition:none}
-.assistant-bubble{position:relative;width:min(302px,calc(100vw - 32px));padding:24px 20px 18px;border:1px solid #575757;background:#000;color:#eee;pointer-events:auto;box-shadow:0 8px 26px #0009;text-align:left}
-.assistant-bubble::after{content:"";position:absolute;bottom:-7px;right:78px;width:12px;height:12px;border-right:1px solid #575757;border-bottom:1px solid #575757;background:#000;transform:rotate(45deg)}
-.assistant-close{position:absolute;top:3px;right:3px;padding:2px;width:26px;height:26px;border:0;background:transparent;color:#999;font-family:inherit;font-size:20px;cursor:pointer}
+.assistant-bubble{position:relative;width:min(302px,calc(100vw - 32px));padding:14px 46px 14px 18px;border-radius:16px;background:#212124;color:#f0f0ee;pointer-events:auto;box-shadow:0 8px 26px #0009;text-align:left}
+.assistant-bubble::after{content:"";position:absolute;bottom:-5px;right:78px;width:14px;height:14px;border-radius:0 0 4px;background:inherit;transform:rotate(45deg)}
+/* The cross is drawn, so it sits exactly on the middle of the first line. */
+.assistant-close{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:#a5a5a8;font-size:0;cursor:pointer}
+.assistant-close::before,.assistant-close::after{content:"";position:absolute;top:50%;left:50%;width:13px;height:1.5px;margin:-.75px 0 0 -6.5px;background:currentColor;transform:rotate(45deg)}
+.assistant-close::after{transform:rotate(-45deg)}
 .assistant-close:hover,.assistant-close:focus-visible{color:#fff}
-.assistant-text{min-height:60px;margin:0;font-size:12px;line-height:1.7;font-family:inherit}
-.portrait-assistant[data-typing="true"] .assistant-text::after{content:"▏";color:#999}
+.assistant-text{margin:0;font-size:13px;line-height:20px;font-family:inherit;font-kerning:none;text-wrap:pretty}
+.assistant-rest{visibility:hidden}
 .assistant-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.assistant-choices :is(button,a){border:1px solid #444;padding:7px 9px;background:#000;color:#ddd;cursor:pointer;font:inherit;font-size:10px;line-height:1.3}
+.assistant-choices :is(button,a){border:1px solid #55555a;border-radius:16px;padding:7px 11px;background:transparent;color:#ddd;cursor:pointer;font:inherit;font-size:10px;line-height:1.3}
 .assistant-choices :is(button,a):is(:hover,:focus-visible){border-color:#eee;color:#fff}
-.assistant-contact{display:inline-flex;align-items:center;min-height:36px;margin-top:14px;padding:8px 10px;border:1px solid #666;font-size:10px;line-height:1.4}
+.assistant-contact{border-radius:18px;display:inline-flex;align-items:center;min-height:36px;margin-top:14px;padding:8px 10px;border:1px solid #666;font-size:10px;line-height:1.4}
 .assistant-contact:hover,.assistant-contact:focus-visible{border-color:#eee;background:#ffffff0a}
 .assistant-mute{pointer-events:auto;align-self:flex-end;min-height:36px;padding:8px 12px;border:1px solid #444;border-radius:22px;background:#000;color:#aaa;font:inherit;font-size:10px;line-height:1.3;transition:color .2s,border-color .2s}
 .assistant-mute:hover,.assistant-mute:focus-visible{color:#eee;border-color:#aaa}
@@ -39,9 +42,22 @@ html[data-portrait-entry="pending"][data-motion="on"] .assistant-mute,.assistant
 .lightbox-assistant-slot .assistant-mute{align-self:flex-end}
 @media(max-width:900px){.lightbox-assistant-slot .assistant-mute{grid-column:1/-1;grid-row:2;justify-self:end}.assistant-contact{min-height:44px}}
 @media(max-width:760px){.assistant-mute{min-height:44px}}
-@media(max-width:900px){.lightbox:has(.lightbox-assistant-slot){width:calc(100vw - 20px)}.lightbox-content{grid-template-columns:1fr;gap:18px}.lightbox-content .lightbox-image-area{height:58dvh}.lightbox-assistant-slot .portrait-assistant{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center}.lightbox-assistant-slot .assistant-avatar{width:82px;height:104px;grid-column:1;grid-row:1}.lightbox-assistant-slot .assistant-bubble{grid-column:2;grid-row:1;padding:22px 14px 14px}.lightbox-assistant-slot .assistant-bubble::after{left:-7px;right:auto;bottom:36px;transform:rotate(135deg)}.lightbox-assistant-slot .assistant-text{font-size:10px;line-height:1.8}}
-@media(max-width:380px){.lightbox-assistant-slot .portrait-assistant{grid-template-columns:58px minmax(0,1fr);gap:8px}.lightbox-assistant-slot .assistant-avatar{width:58px;height:78px}.lightbox-assistant-slot .assistant-bubble{padding:22px 10px 12px}.lightbox-assistant-slot .assistant-text{font-size:10px}}
-@media(max-width:760px){.portrait-assistant{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.assistant-avatar{width:108px;height:134px}.assistant-bubble{width:min(278px,calc(100vw - 24px));padding:22px 16px 15px}.assistant-bubble::after{right:48px}.assistant-text{font-size:11px}}
+@media(max-width:900px){.lightbox:has(.lightbox-assistant-slot){width:calc(100vw - 20px)}.lightbox-content{grid-template-columns:1fr;gap:18px}.lightbox-content .lightbox-image-area{height:58dvh}.lightbox-assistant-slot .portrait-assistant{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center}.lightbox-assistant-slot .assistant-avatar{width:82px;height:104px;grid-column:1;grid-row:1}.lightbox-assistant-slot .assistant-bubble{grid-column:2;grid-row:1}.lightbox-assistant-slot .assistant-bubble::after{left:-5px;right:auto;bottom:36px;transform:rotate(135deg)}}
+@media(max-width:380px){.lightbox-assistant-slot .portrait-assistant{grid-template-columns:58px minmax(0,1fr);gap:8px}.lightbox-assistant-slot .assistant-avatar{width:58px;height:78px}}
+@media(max-width:760px){.portrait-assistant{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.assistant-avatar{width:108px;height:134px}.assistant-bubble{width:min(278px,calc(100vw - 24px))}.assistant-bubble::after{right:48px}}
+
+/* On phones a line about a site stands beside the head, so the work stays visible. */
+@media(max-width:760px){
+  .portrait-assistant[data-work]{display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:14px;align-items:end;left:max(12px,env(safe-area-inset-left))}
+  /* One size for the whole section, so the head does not resize with every line. */
+  .portrait-assistant[data-section="websites"] .assistant-avatar{width:84px;height:104px}
+  .portrait-assistant[data-section="websites"] .assistant-bubble::after{right:36px}
+  .portrait-assistant[data-work] .assistant-avatar{justify-self:end}
+  .portrait-assistant[data-work] .assistant-bubble{width:100%;margin-bottom:14px}
+  .portrait-assistant[data-work] .assistant-bubble::after{right:-5px;bottom:28px;transform:rotate(-45deg)}
+  .portrait-assistant[data-work] .assistant-text{min-height:0}
+  .portrait-assistant[data-work] .assistant-mute{grid-column:1/-1;justify-self:end}
+}
 
 /* A separate large view for reviewing and exporting the actual mesh. */
 .head-preview-page{min-height:100dvh;background:#000;color:#eee;margin:0;font-family:Benzin,Arial,sans-serif}
@@ -54,3 +70,6 @@ html[data-portrait-entry="pending"][data-motion="on"] .assistant-mute,.assistant
 .head-preview-controls button,.head-preview-controls a{border:1px solid #555;color:#eee;background:#000;padding:12px 16px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
 .head-preview-caption{max-width:550px;margin:16px auto 40px;padding:0 24px;text-align:center;font-size:12px;line-height:1.8;color:#aaa}
 .head-demo-text{min-height:54px;max-width:440px;margin:8px auto;text-align:center;padding:0 24px;font-size:13px;line-height:1.7}
+/* The quiet button appears together with attention to the head. */
+.assistant-mute{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .45s,color .2s,border-color .2s}
+.portrait-assistant:is(:hover,:focus-within) .assistant-mute,.lightbox-assistant-slot .assistant-mute{opacity:1;visibility:visible;transition-delay:0s}

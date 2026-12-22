@@ -151,6 +151,15 @@ function initHeroRole() {
   button.addEventListener('keydown', event => {
     if (event.key === 'Escape') { pinned = false; releasePreview(); }
   });
+  // Show once that the word can change, unless the visitor has already found it.
+  let touched = false;
+  for (const type of ['pointerenter', 'pointerdown', 'focus']) button.addEventListener(type, () => { touched = true; });
+  setTimeout(() => {
+    if (touched || isMotionReduced() || document.hidden || scrollY > 80 || document.body.classList.contains('orbit-dragging')) return;
+    preview = true;
+    update();
+    setTimeout(() => { if (!button.matches(':hover')) releasePreview(); }, 1900);
+  }, 5200);
 }
 
 function initHeroMotion() {

@@ -13,15 +13,9 @@ html[data-hero-entry="pending"] .headline-original,.headline-line.is-stroke-acti
 html[data-hero-entry="pending"] .skill-row{opacity:0;transform:translate3d(0,8px,0)}
 .role-switch{display:grid;grid-template-columns:max-content;align-items:start;justify-items:start;color:inherit;background:none;border:0;padding:0 0 .12em;margin:0 0 -.12em;max-width:100%;font-weight:400;letter-spacing:-.05em;line-height:1.05;text-align:left;overflow:hidden;touch-action:manipulation}
 .role-face{grid-area:1/1;display:flex;align-items:center;white-space:nowrap;gap:.18em;transition:transform .52s var(--spring),opacity .33s}
-.role-symbol{width:.53em;height:.4em;stroke:var(--blue);stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.design-face .role-symbol{stroke-width:3}
 .dev-face{transform:translateY(115%);opacity:0}
 .hero[data-role="dev"] .design-face{transform:translateY(-115%);opacity:0}
 .hero[data-role="dev"] .dev-face{transform:translateY(0);opacity:1}
-.role-switch[aria-pressed="true"] .role-symbol{stroke:#fff}
-html[data-hero-entry] .design-face .role-symbol{opacity:0}
-html[data-hero-entry="drawing"] .design-face .role-symbol{animation:symbol-in .65s 1.8s var(--spring) forwards}
-@keyframes symbol-in{from{transform:translateX(-.22em)}to{opacity:1;transform:translateX(0)}}
 .hero-skills{display:grid;grid-template-columns:minmax(0,1fr);width:48%;margin-top:clamp(36px,min(3.6vw,6svh),60px);font-size:clamp(16px,min(1.58vw,3svh),26px);line-height:1.5;font-weight:400;letter-spacing:-.035em}
 .skill-set{grid-area:1/1;align-self:start;transition:opacity .3s ease .12s,transform .46s var(--spring) .08s}
 .skill-set[inert]{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .16s,transform .24s}
@@ -55,7 +49,7 @@ html[data-hero-entry="drawing"] .design-face .role-symbol{animation:symbol-in .6
   .portfolio-content .cards-section{padding-top:55px}
 }
 @media(max-width:380px){.hero-skills{font-size:3.95vw}}
-html[data-motion="off"] :is(.role-face,.role-symbol,.skill-set){transition:none;animation:none}
+html[data-motion="off"] :is(.role-face,.skill-set){transition:none;animation:none}
 @media(prefers-reduced-motion:reduce){.role-face,.skill-set{transition:none}}
 html[data-motion="off"] .hero-sequence{height:auto;min-height:0}
 html[data-motion="off"] .hero{position:relative}
@@ -65,7 +59,7 @@ html[data-motion="off"] .card-button:hover .card-surface:after{opacity:0}
 @media(hover:none),(pointer:coarse){.hero-sequence{height:auto;min-height:0}.hero{position:relative}.hero-composition,.skill-face{will-change:auto}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .hero-sequence{height:auto;min-height:0}html:not([data-motion="on"]) .hero{position:relative}html:not([data-motion="on"]) .hero-composition,html:not([data-motion="on"]) .headline-line,html:not([data-motion="on"]) .skill-face{will-change:auto}}
 
-.website-grid .studio-work .work-caption{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
+.website-grid .studio-work .work-caption{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
 .website-grid .studio-work h3{margin:0}
 .studio-credit{grid-column:1/-1}
 .studio-credit span{color:#e3e7ee}

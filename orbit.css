@@ -37,15 +37,15 @@ html[data-motion="off"] .orbit-icon{will-change:auto}
 .orbit-icon:focus-visible img{filter:brightness(1.15) drop-shadow(0 0 9px color-mix(in srgb,var(--orbit-glow) 35%,transparent))}
 
 /* Place the greeting beside the portrait so it doesn't cover the tools. */
-body>.portrait-assistant[data-section="hero"] .assistant-bubble{
-  position:absolute;right:100%;bottom:62px;padding:17px 26px 16px 16px;text-wrap:balance;
+body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble{
+  position:absolute;right:100%;bottom:62px;text-wrap:balance;
   width:min(306px,calc(100vw - 210px))
 }
-body>.portrait-assistant[data-section="hero"] .assistant-bubble::after{bottom:calc(50% - 6px);right:-7px;transform:rotate(-45deg)}
-body>.portrait-assistant[data-section="hero"] .assistant-text{min-height:0}
-@media(min-width:901px) and (max-height:700px){
-  body>.portrait-assistant[data-section="hero"] .assistant-avatar{width:128px;height:160px}
-  body>.portrait-assistant[data-section="hero"] .assistant-bubble{bottom:44px}
+body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble::after{bottom:calc(50% - 7px);right:-5px;transform:rotate(-45deg)}
+body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-text{min-height:0}
+@media(min-width:901px) and (max-height:820px){
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-avatar{width:128px;height:160px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble{bottom:44px}
 }
 @media(min-width:901px) and (max-width:1100px){
   .orbit-stage{right:6%;bottom:-36px}
@@ -57,12 +57,12 @@ body>.portrait-assistant[data-section="hero"] .assistant-text{min-height:0}
   .orbit-stage{position:absolute;right:2%;left:auto;bottom:-22px;top:auto;margin:0;width:35%;height:clamp(100px,17vw,140px);--orbit-size:clamp(46px,8vw,70px)}
 }
 @media(max-width:900px){
-  body>.portrait-assistant[data-section="hero"] .assistant-avatar{width:104px;height:128px}
-  body>.portrait-assistant[data-section="hero"] .assistant-bubble{bottom:54px;width:min(260px,calc(100vw - 144px));padding:16px 21px 14px 14px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-avatar{width:104px;height:128px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble{bottom:54px;width:min(260px,calc(100vw - 144px))}
 }
 @media(max-width:420px) and (max-height:740px){
-  body>.portrait-assistant[data-section="hero"] .assistant-avatar{width:76px;height:94px}
-  body>.portrait-assistant[data-section="hero"] .assistant-bubble{width:calc(100vw - 112px);bottom:42px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-avatar{width:76px;height:94px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble{width:calc(100vw - 112px);bottom:42px}
 }
 
 @media(min-width:901px) and (max-height:670px){
@@ -71,9 +71,9 @@ body>.portrait-assistant[data-section="hero"] .assistant-text{min-height:0}
   .orbit-stage{height:148px;bottom:-28px;--orbit-size:clamp(56px,5.4vw,74px)}
 }
 @media(max-height:565px) and (orientation:landscape){
-  body>.portrait-assistant[data-section="hero"] .assistant-avatar{width:65px;height:80px}
-  body>.portrait-assistant[data-section="hero"] .assistant-bubble{bottom:38px;max-width:240px;padding:12px 25px 12px 14px}
-  body>.portrait-assistant[data-section="hero"] .assistant-text{font-size:10px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-avatar{width:65px;height:80px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble{bottom:38px;max-width:240px}
+
 }
 @media(max-height:499px) and (orientation:landscape){
   .hero{min-height:100svh;height:auto;position:relative}
@@ -83,5 +83,46 @@ body>.portrait-assistant[data-section="hero"] .assistant-text{min-height:0}
   .hero-skills{width:62%;margin-top:12px;font-size:clamp(11px,1.83vw,16px);line-height:1.32}
   .skill-row{margin-bottom:.22em}
   .orbit-stage{position:absolute;right:0;top:-4px;bottom:auto;left:auto;margin:0;width:35%;height:min(39svh,19vw);--orbit-size:min(8.2vw,18svh)}
-  body>.portrait-assistant[data-section="hero"] .assistant-bubble{bottom:14px}
+  body>.portrait-assistant:is([data-section="hero"],[data-section="footer"]) .assistant-bubble{bottom:14px}
 }
+
+/* One left edge with the menu, and the headline takes the whole grid. */
+.hero-inner{padding-inline:var(--gutter)}
+.hero-composition{max-width:none;container-type:inline-size}
+/* Room for the tight tracking, so the last letter is not cut by the mask. */
+.headline-mask,.role-switch{padding-right:.1em;margin-right:-.1em;max-width:none}
+.role-switch{width:max-content}
+.headline-line{max-width:none}
+.skill-row,.skill-row:nth-child(n){font-size:1em;--skill-opacity:.92}
+.skill-row{column-gap:1em;margin-bottom:.3em}
+body>.portrait-assistant[data-section="footer"] .assistant-bubble{width:max-content}
+@media(min-width:901px) and (min-height:566px){
+  .hero-inner{--hero-top:clamp(96px,13svh,128px);padding-top:var(--hero-top);padding-bottom:0;justify-content:flex-start}
+  .hero-composition{height:calc(100svh - var(--hero-top) - 44px);min-height:clamp(420px,calc(100svh - var(--hero-top) - 44px),530px)}
+  .hero h1{font-size:min(12.42cqw,23svh)}
+  .hero-skills{position:absolute;left:0;bottom:clamp(8px,4svh,44px);margin:0;width:46cqw;font-size:clamp(16px,min(1.72cqw,3.1svh),27px)}
+  /* The orbit stays between the skills and the greeting at every width. */
+  .orbit-stage{--right:calc(320px - (100vw - 100cqw)/2);right:var(--right);bottom:clamp(-8px,2svh,24px);width:min(42cqw,100cqw - var(--right) - 41cqw);height:min(17cqw,28svh)}
+}
+@media(max-width:900px) and (orientation:portrait){
+  .hero-inner{justify-content:flex-start;padding-top:112px}
+  .hero h1{font-size:12.4cqw}
+}
+/* The phone menu takes a second row. */
+@media(max-width:460px) and (orientation:portrait){.hero-inner{padding-top:138px}}
+/* On wide screens the greeting stands above the head, where the first screen is empty. */
+@media(min-width:901px) and (min-height:701px){
+  body>.portrait-assistant[data-section="hero"] .assistant-bubble{position:relative;right:auto;bottom:auto;width:302px;margin-bottom:6px}
+  body>.portrait-assistant[data-section="hero"] .assistant-bubble::after{right:76px;bottom:-5px;transform:rotate(45deg)}
+}
+@media(max-width:760px){
+  body>.portrait-assistant[data-section="hero"] .assistant-bubble{width:min(268px,calc(100vw - 132px))}
+  /* The farewell stands above the head and leaves the footer free. */
+  body>.portrait-assistant[data-section="footer"] .assistant-bubble{position:relative;right:auto;bottom:auto;width:max-content}
+  body>.portrait-assistant[data-section="footer"] .assistant-bubble::after{right:40px;bottom:-5px;transform:rotate(45deg)}
+}
+/* Low screens get the short greeting beside the head. */
+@media(max-height:700px){
+  body>.portrait-assistant[data-section="hero"] .assistant-bubble{width:max-content;max-width:236px;padding-inline:14px 40px}
+}
+@media(min-width:901px) and (min-height:566px) and (max-height:700px){.orbit-stage{--right:calc(396px - (100vw - 100cqw)/2)}}

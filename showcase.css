@@ -118,16 +118,16 @@ html:has(.screening[open]) {overflow: hidden}
   .showcase {
     display: grid;
     align-content: start;
-    grid-template-columns: auto 1fr;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: clamp(16px, 3svh, 32px);
     max-width: min(1720px, max(960px, (100svh - 172px) * 1.88 + 2 * var(--gutter)));
-    scroll-margin-top: -96px;
+    scroll-margin-top: -112px;
   }
   .showcase .section-heading {margin: 0}
   .film {display: contents}
-  .film-cover {grid-column: 1 / -1; grid-row: 2}
-  .film .work-caption {margin: 0; justify-self: end; padding: 0; gap: 2vw}
+  /* The section title stands alone; every film has its own caption right above it. */
+  .film-cover {grid-row: 3}
+  .film .work-caption {grid-row: 2; margin: 0; padding: 0; gap: 2vw}
   .film .work-caption h3 {font-size: clamp(18px, 1.5vw, 24px)}
   .film .work-caption p {font-size: clamp(11px, .85vw, 14px)}
 }
@@ -151,6 +151,9 @@ html:has(.screening[open]) {overflow: hidden}
   user-select: none;
 }
 #terre {scroll-margin-top: clamp(16px, 4vh, 52px)}
+@media (min-width: 960px) and (min-aspect-ratio: 7/5) {
+  #terre {scroll-margin-top: -12px}
+}
 .screening.aura {width: min(95vw, (100dvh - 144px) * 16 / 9)}
 @media (min-width: 960px) and (min-aspect-ratio: 7/5) {
   #aura {max-width: min(1720px, max(900px, (100svh - 172px) * 16 / 9 + 2 * var(--gutter)))}
@@ -236,3 +239,5 @@ html:has(.screening[open]) {overflow: hidden}
   #aura .work-caption h3 {font-size: 16px; text-wrap: balance}
   #aura .film-controls button {width: 40px; height: 40px}
 }
+/* The buttons follow the title, so the head in the corner never covers them. */
+.film .work-caption {justify-content: flex-start; column-gap: clamp(20px, 2.4vw, 44px)}

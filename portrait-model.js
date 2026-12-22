@@ -3,14 +3,37 @@ import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/examples/jsm/libs/meshopt_decoder.module.js';
 
 // The web copy keeps the same face and coordinates; the supplied GLB stays intact.
-const modelURL = new URL('./media/head/tripo-head-web.glb', import.meta.url);
+const modelURL = new URL('./media/head/tripo-head-mesh.glb', import.meta.url);
 const clamp = THREE.MathUtils.clamp;
 const portraits = [];
 const mobile = matchMedia('(max-width: 760px), (pointer: coarse)');
 const motionEnabled = () => document.documentElement.dataset.motion
   ? document.documentElement.dataset.motion !== 'off' : true;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const modelPromise = loader.loadAsync(modelURL.href);
+const modelPromise = loader.loadAsync(modelURL.href).then(model => {
+  restoreCoordinates(model.scene);
+  return model;
+});
+
+// The compressed file stores rounded positions; the face shaders need the original coordinates.
+function restoreCoordinates(content) {
+  content.traverse(object => {
+    if (!object.isMesh) return;
+    object.updateMatrix();
+    const packed = object.geometry.attributes.position;
+    const values = new Float32Array(packed.count * 3);
+    for (let i = 0; i < packed.count; i++) {
+      values[i*3] = packed.getX(i);
+      values[i*3+1] = packed.getY(i);
+      values[i*3+2] = packed.getZ(i);
+    }
+    object.geometry.setAttribute('position', new THREE.BufferAttribute(values, 3).applyMatrix4(object.matrix));
+    object.geometry.boundingBox = object.geometry.boundingSphere = null;
+    object.position.set(0,0,0);
+    object.quaternion.identity();
+    object.scale.set(1,1,1);
+  });
+}
 
 function addFaceMotion(content, uniforms) {
   content.traverse(object => {
@@ -105,12 +128,18 @@ class ModelPortrait {
     canvas.dataset.entry = this.entryFinished ? 'settled' : 'playing';
     if (this.avatar) this.avatar.dataset.entry = canvas.dataset.entry;
     this.hovering = false;
+    this.hoverPop = 0;
+    this.size = null;
+    this.glide = null;
+    this.busy = false;
     this.nodStart = -10;
     this.renderCount = 0;
     this.eyeX = this.eyeY = 0;
     this.mouthOpen = 0;
     this.mouthOverride = null;
     this.gazeOverride = null;
+    this.focus = null;
+    this.aim = {x:0,y:0,focused:false};
     this.eyesClosed = false;
     this.blinkStart = -10;
     this.nextBlink = this.entryFinished ? 1.8 + Math.random() : Infinity;
@@ -154,7 +183,7 @@ class ModelPortrait {
       triangles += (geometry.index ? geometry.index.count : geometry.attributes.position.count)/3;
       object.frustumCulled = true;
     });
-    canvas.dataset.modelSource = 'tripo-head-web.glb';
+    canvas.dataset.modelSource = 'tripo-head-mesh.glb';
     canvas.dataset.triangles = triangles;
     this.tick = this.tick.bind(this);
     this.resizeObserver = new ResizeObserver(()=>this.resize());
@@ -180,16 +209,43 @@ class ModelPortrait {
   }
   enabled() { return motionEnabled(); }
   resize() {
-    const box = this.canvas.getBoundingClientRect();
-    if (box.width<=0 || box.height<=0) {this.stop();return;}
-    this.renderer.setSize(Math.max(1,box.width),Math.max(1,box.height),false);
-    const aspect = box.width/Math.max(1,box.height);
+    // Layout size, so a running size transition does not affect the measurement.
+    const width = this.canvas.clientWidth, height = this.canvas.clientHeight;
+    if (width<=0 || height<=0) {this.stop();return;}
+    const home = this.canvas.closest('dialog');
+    const before = this.size;
+    this.size = {width,height,home};
+    if (before && before.width===width && before.height===height && this.glide) return;
+    const from = before ? before.width*this.glideScale() : width;
+    this.glide?.cancel();
+    this.glide = null;
+    let detail = 1;
+    if (before && before.home===home && this.avatar && this.entryFinished && this.enabled() && Math.abs(from-width)>=2) {
+      // The layout switches at once; the picture grows or shrinks from its lower corner.
+      detail = Math.max(1,from/width);
+      // Without the backwards fill a late start shows the final size for one frame.
+      const glide = this.canvas.animate([{transform:`scale(${from/width})`},{transform:'scale(1)'}],
+        {fill:'backwards',duration:620,easing:'cubic-bezier(.4,0,.15,1)'});
+      this.glide = glide;
+      glide.onfinish = ()=> {
+        if (this.glide!==glide) return;
+        this.glide = null;
+        if (detail>1) this.resize();
+      };
+    }
+    this.renderer.setSize(Math.round(width*detail),Math.round(height*detail),false);
+    const aspect = width/height;
     const halfHeight = .64;
     this.camera.left=-halfHeight*aspect; this.camera.right=halfHeight*aspect;
     this.camera.top=halfHeight; this.camera.bottom=-halfHeight;
     this.camera.updateProjectionMatrix();
     this.draw((performance.now()-this.startTime)/1000,0);
     this.resume();
+  }
+  glideScale() {
+    if (!this.glide) return 1;
+    const transform = getComputedStyle(this.canvas).transform;
+    return transform && transform!=='none' ? new DOMMatrixReadOnly(transform).a : 1;
   }
   attachOrbit() {
     let drag = null;
@@ -213,6 +269,29 @@ class ModelPortrait {
     this.nodStart=(performance.now()-this.startTime)/1000;
     this.resume();
   }
+  // An element to look at, 'viewer' to face the visitor, or null to follow the cursor.
+  look(target) {
+    const next=target || null;
+    if (next===this.focus) return;
+    this.focus=next;
+    if (!this.enabled()) return;
+    if (this.entryFinished) this.blink(false);
+    this.resume();
+  }
+  updateAim() {
+    const aim=this.aim;
+    aim.focused=false; aim.x=this.targetX; aim.y=this.targetY;
+    if (!this.focus) return;
+    if (this.focus==='viewer') { aim.focused=true; aim.x=aim.y=0; return; }
+    const subject=this.focus.getBoundingClientRect();
+    if (!subject.width || !subject.height) return;
+    const face=this.canvas.getBoundingClientRect();
+    const dx=subject.left+subject.width/2-face.left-face.width/2;
+    const dy=subject.top+subject.height/2-face.top-face.height/2;
+    aim.focused=true;
+    aim.x=clamp(dx/Math.max(innerWidth*.5,1),-1,1);
+    aim.y=clamp(dy/Math.max(innerHeight*.6,1),-1,1);
+  }
   blink(wake=true) {
     if (!this.enabled()) return;
     this.blinkStart=(performance.now()-this.startTime)/1000;
@@ -230,10 +309,11 @@ class ModelPortrait {
       else blink=Math.cos((phase-0.14)/0.16*Math.PI/2);
     }
     if (moving && this.eyesClosed) blink=1;
-    const idle=time-this.lastPointer>3;
+    const {x:aimX,y:aimY,focused}=this.aim;
+    const idle=!focused && time-this.lastPointer>3;
     const glance=idle?Math.sin(time*0.83)*0.24:0;
-    const x=moving&&tracking?(this.gazeOverride?.x ?? (this.targetX*0.82+glance)):0;
-    const y=moving&&tracking?(this.gazeOverride?.y ?? (-this.targetY*0.72+Math.sin(time*0.51)*0.08)):0;
+    const x=moving&&tracking?(this.gazeOverride?.x ?? (aimX*(focused?1:0.82)+glance)):0;
+    const y=moving&&tracking?(this.gazeOverride?.y ?? (-aimY*(focused?1:0.72)+(focused?0:Math.sin(time*0.51)*0.08))):0;
     this.eyeX+=(clamp(x,-1,1)-this.eyeX)*blend;
     this.eyeY+=(clamp(y,-1,1)-this.eyeY)*blend;
     if (!moving) this.eyeX=this.eyeY=0;
@@ -249,7 +329,7 @@ class ModelPortrait {
     const speech=clamp(0.45+Math.sin(time*18.5)*0.24+Math.sin(time*29.3+0.7)*0.13,0.14,0.82);
     const target=moving ? (this.mouthOverride ?? (this.speaking?speech:0)) : 0;
     const speed=target>this.mouthOpen?24:14;
-    this.mouthOpen+=(target-this.mouthOpen)*(1-Math.exp(-Math.max(dt,.016)*speed));
+    this.mouthOpen+=(target-this.mouthOpen)*(1-Math.exp(-Math.max(dt,.004)*speed));
     if (!moving || this.mouthOpen<0.0005) this.mouthOpen=0;
     this.faceUniforms.mouth.value=this.mouthOpen;
     this.canvas.dataset.mouth=this.mouthOpen.toFixed(3);
@@ -264,11 +344,12 @@ class ModelPortrait {
   tick(now) {
     this.frame=0;
     if (document.hidden || !this.visible || !this.enabled()) return;
-    const interval=1000/30;
+    // Full frame rate while something visibly moves, 30 fps for the quiet idle sway.
+    const interval=this.busy || !this.entryFinished ? 0 : 1000/30;
     const elapsed=now-this.lastTime;
     if (elapsed>=interval-.5) {
       const dt=Math.min(.1,(now-this.lastTime)/1000);
-      this.lastTime=now-Math.max(0,elapsed%interval);
+      this.lastTime=interval ? now-Math.max(0,elapsed%interval) : now;
       this.draw((now-this.startTime)/1000,dt);
     }
     this.frame=requestAnimationFrame(this.tick);
@@ -298,16 +379,24 @@ class ModelPortrait {
     const moving=this.enabled() && this.visible;
     const arrival=this.updateEntrance(time,dt,moving);
     const tracking=moving&&this.entryFinished&&time>=this.entryFollowAt;
-    const desiredYaw=this.orbit?this.orbitYaw:(tracking?this.targetX*.24+Math.sin(time*.65)*.016:0);
-    const desiredPitch=this.orbit?this.orbitPitch:(tracking?this.targetY*.12:0);
-    const blend=1-Math.exp(-Math.max(dt,.016)*9);
-    this.yaw+=(desiredYaw-this.yaw)*blend;
-    this.pitch+=(desiredPitch-this.pitch)*blend;
+    this.updateAim();
+    const {x:aimX,y:aimY,focused}=this.aim;
+    const desiredYaw=this.orbit?this.orbitYaw:(tracking?aimX*(focused?.52:.24)+Math.sin(time*.65)*.016:0);
+    const desiredPitch=this.orbit?this.orbitPitch:(tracking?aimY*(focused?.24:.12):0);
+    const blend=1-Math.exp(-Math.max(dt,.004)*9);
+    // The eyes arrive first and the head follows a little later.
+    const turn=focused?1-Math.exp(-Math.max(dt,.004)*5.5):blend;
+    this.yaw+=(desiredYaw-this.yaw)*turn;
+    this.pitch+=(desiredPitch-this.pitch)*turn;
     if (!moving || this.orbit) {this.yaw=desiredYaw;this.pitch=desiredPitch;}
     const progress=clamp((time-this.nodStart)/.65,0,1);
     const pulse=moving?Math.sin(progress*Math.PI):0;
     const nod=moving?Math.sin(progress*Math.PI*2)*pulse*.16:0;
-    const pop=1+(moving && this.hovering ? .025 : 0)+pulse*.025;
+    const hover=moving && this.hovering ? 1 : 0;
+    this.hoverPop=moving ? this.hoverPop+(hover-this.hoverPop)*blend : 0;
+    const pop=1+this.hoverPop*.025+pulse*.025;
+    this.busy=moving && !this.orbit && Boolean(this.glide || progress<1 || time-this.blinkStart<.3 ||
+      Math.abs(hover-this.hoverPop)>.01 || Math.abs(desiredYaw-this.yaw)>.006 || Math.abs(desiredPitch-this.pitch)>.006);
     this.root.rotation.set(this.pitch+nod+.06*arrival,this.frontYaw+this.yaw-.38*arrival,.025*arrival);
     this.root.position.y=moving && !this.orbit?Math.sin(time*.95)*.009:0;
     this.root.scale.setScalar(this.baseScale*pop);
