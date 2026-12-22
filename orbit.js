@@ -21,23 +21,73 @@
       scale: library.springValue(1, spring), rotate: library.springValue(0, spring) };
   });
   let width = stage.clientWidth, height = stage.clientHeight;
-  let phase = 2.25, clock = 0, lastTime = 0, frame = 0, visible = true;
+  let phase = .31, clock = 0, lastTime = 0, frame = 0, visible = true;
   const motionOn = () => document.documentElement.dataset.motion !== 'off';
   const displaced = () => items.some(item => item.state !== 'orbit');
   const requestDraw = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(draw); };
 
+  const developerTools = items.filter(item => !item.node.classList.contains('design-only'));
+  const devSlot = new Map(developerTools.map((item, i) => [item, i / developerTools.length]));
+  let modeTarget = Number(hero.dataset.role === 'dev');
+  let blend = modeTarget;
+  let rx, ry, circumference;
+  const segments = 128;
+  const arc = new Float32Array(segments + 1);
+
+  // Sample once per resize. Equal angles would bunch up at the ends of a wide ellipse.
+  function measurePath() {
+    rx = width * .396;
+    ry = height * .32;
+    circumference = 0;
+    for (let i = 1; i <= segments; i++) {
+      const angle = (i - .5) * Math.PI * 2 / segments;
+      circumference += Math.hypot(rx * Math.sin(angle), ry * Math.cos(angle)) * Math.PI * 2 / segments;
+      arc[i] = circumference;
+    }
+  }
+  function angleAt(turn) {
+    const distance = (turn % 1) * circumference;
+    let lo = 0, hi = segments;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (arc[mid] < distance) lo = mid;
+      else hi = mid;
+    }
+    const offset = (distance - arc[lo]) / (arc[hi] - arc[lo] || 1);
+    return (lo + offset) * Math.PI * 2 / segments;
+  }
+  function syncTools() {
+    modeTarget = Number(hero.dataset.role === 'dev');
+    if (!motionOn()) blend = modeTarget;
+    for (const item of items) {
+      if (devSlot.has(item)) continue;
+      if (modeTarget && item.state !== 'orbit') restore(item);
+      item.node.inert = Boolean(modeTarget);
+    }
+    requestDraw();
+  }
+  measurePath();
+  syncTools();
+  stage.addEventListener('orbit-role-change', syncTools);
+
   function orbit(item) {
-    const angle = phase + item.index * Math.PI * 2 / items.length;
+    const start = item.index / items.length;
+    const slot = devSlot.get(item) ?? start;
+    const mix = blend * blend * (3 - 2 * blend);
+    const angle = angleAt(phase + start + (slot - start) * mix);
     const depth = (Math.sin(angle) + 1) / 2;
-    const rx = width * .34, ry = height * .235, tilt = -.16;
+    const tilt = -.105;
     const ox = Math.cos(angle) * rx, oy = Math.sin(angle) * ry;
-    const float = motionOn() ? Math.sin(clock * .8 + item.index * 1.9) * 5 : 0;
+    const float = motionOn() ? Math.sin(clock * .8 + item.index * 1.9) * 2.2 : 0;
+    const gap = circumference / (items.length + (developerTools.length - items.length) * mix);
+    const fit = Math.min(1, gap / item.baseSize);
+    const visibility = devSlot.has(item) ? 1 : Math.max(0, 1 - mix * 1.65);
     return {
       x: width / 2 + ox * Math.cos(tilt) - oy * Math.sin(tilt),
-      y: height * .47 + ox * Math.sin(tilt) + oy * Math.cos(tilt) + float,
-      scale: .65 + depth * .43 + (motionOn() ? item.hover.get() * .13 : 0),
-      opacity: .56 + depth * .44,
-      rotation: Math.sin(angle + .7) * 9 + (motionOn() ? Math.sin(clock * .4 + item.index) * 3 : 0),
+      y: height * .48 + ox * Math.sin(tilt) + oy * Math.cos(tilt) + float,
+      scale: fit * (.69 + depth * .35 + (motionOn() ? item.hover.get() * .13 : 0)) * visibility,
+      opacity: (.68 + depth * .32) * visibility,
+      rotation: Math.sin(angle + .7) * 7 + (motionOn() ? Math.sin(clock * .4 + item.index) * 2 : 0),
       depth
     };
   }
@@ -62,7 +112,7 @@
 
   function paintOrbit(item, position, rect = stage.getBoundingClientRect(), area = measureArea()) {
     const target = orbitTarget(position, rect, area);
-    item.node.hidden = !target.fits;
+    item.node.hidden = !target.fits || !position.opacity;
     const size = item.baseSize;
     const x = (target.x - rect.left) / target.zoom, y = (target.y - rect.top) / target.zoom;
     item.node.style.transform = `translate3d(${x - size / 2}px,${y - size / 2}px,0) rotate(${position.rotation}deg) scale(${position.scale})`;
@@ -130,7 +180,11 @@
     frame = 0;
     const dt = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
     lastTime = time;
-    if (motionOn() && visible) { phase += dt * Math.PI * 2 / 100; clock += dt; }
+    if (motionOn() && visible) {
+      phase = (phase + dt / 72) % 1;
+      clock += dt;
+      blend += Math.sign(modeTarget - blend) * Math.min(Math.abs(modeTarget - blend), dt / .44);
+    } else blend = modeTarget;
     const rect = stage.getBoundingClientRect();
     const area = measureArea();
     layer.hidden = !area.active;
@@ -166,7 +220,7 @@
 
   function lift(item) {
     const area = measureArea();
-    if (!area.active || item.node.hidden) return false;
+    if (!area.active || item.node.hidden || item.node.inert) return false;
     layer.hidden = false;
     layer.style.opacity = area.opacity;
     if (item.state === 'return') {
@@ -282,6 +336,7 @@
 
   new ResizeObserver(() => {
     width = stage.clientWidth; height = stage.clientHeight;
+    measurePath();
     items.filter(item => item.state !== 'orbit').forEach(restore);
     items.forEach(item => { item.baseSize = parseFloat(getComputedStyle(item.node).width) || item.baseSize; });
     requestDraw();

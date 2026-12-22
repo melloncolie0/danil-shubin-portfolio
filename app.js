@@ -103,9 +103,55 @@ if (library) {
   });
 }
 
+initHeroRole();
 initHeroMotion();
 document.querySelectorAll('.website-work').forEach((work) => attachTilt(work, work.querySelector('.website-arrangement'), 2.5));
 if (document.querySelector('.project-intro')) animateElement(document.querySelector('.project-intro'), { opacity: [0, 1], y: [22, 0] }, { duration: 0.75 });
+
+function initHeroRole() {
+  const button = document.querySelector('.role-switch');
+  if (!button) return;
+  const hero = button.closest('.hero');
+  const design = hero.querySelector('.design-skills');
+  const dev = hero.querySelector('.dev-skills');
+  const tools = hero.querySelector('.orbit-stage');
+  const labels = [...tools.querySelectorAll('.orbit-label[data-dev]')];
+  // Hover previews the other toolset. A click or tap keeps it available for dragging.
+  let pinned = false;
+  let preview = false;
+  function update() {
+    const coding = pinned || preview;
+    const mode = coding ? 'dev' : 'design';
+    button.setAttribute('aria-pressed', String(pinned));
+    if (hero.dataset.role === mode) return;
+    hero.dataset.role = mode;
+    design.inert = coding;
+    dev.inert = !coding;
+    tools.setAttribute('aria-label', coding ? 'Инструменты разработчика' : 'Инструменты дизайнера');
+    for (const label of labels) {
+      const name = label.dataset[mode];
+      label.textContent = name;
+      label.closest('.orbit-icon').setAttribute('aria-label', 'Переместить ' + name);
+    }
+    tools.dispatchEvent(new Event('orbit-role-change'));
+  }
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || !finePointer.matches || document.body.classList.contains('orbit-dragging')) return;
+    preview = true;
+    update();
+  });
+  function releasePreview() { preview = false; update(); }
+  button.addEventListener('pointerleave', releasePreview);
+  button.addEventListener('pointercancel', releasePreview);
+  window.addEventListener('blur', releasePreview);
+  button.addEventListener('click', () => {
+    pinned = !pinned;
+    releasePreview();
+  });
+  button.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { pinned = false; releasePreview(); }
+  });
+}
 
 function initHeroMotion() {
   const sequence = document.querySelector('.hero-sequence');
@@ -113,7 +159,7 @@ function initHeroMotion() {
   if (!sequence || !library) { root.removeAttribute('data-hero-entry'); return; }
   const composition = sequence.querySelector('.hero-composition');
   const lines = [...sequence.querySelectorAll('.headline-line')];
-  const rows = [...sequence.querySelectorAll('.skill-row')];
+  const rows = [...sequence.querySelectorAll('.design-skills .skill-row')];
   let stopScroll = null;
   let strokeEntrance = null;
   let entrancePending = root.dataset.heroEntry === 'pending';
@@ -370,4 +416,9 @@ async function initGallery() {
     lastFocus?.focus({ preventScroll: true });
   });
   await renderCards(false);
+  if (location.hash === '#motion' || location.hash === '#chromatic') {
+    document.getElementById('motion')?.scrollIntoView({ behavior: 'instant' });
+  } else if (['#aura', '#terre', '#lego', '#ping-pong', '#kitkat', '#nike', '#iris', '#kick'].includes(location.hash)) {
+    document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' });
+  }
 }

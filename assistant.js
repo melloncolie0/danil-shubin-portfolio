@@ -20,11 +20,19 @@
   try { muted=localStorage.getItem('portfolio-assistant-muted')==='true'; } catch { /* The control also works without storage. */ }
   const greeting=sandboxPage
     ? 'Это моя песочница. Здесь интерактивные эффекты, которые можно добавить на сайт или в приложение.'
-    : 'Привет, я Данил. Здесь мои сайты и карточки. На отдельной странице «Песочница» собраны интерактивные эффекты, которые можно добавить на сайт или в приложение.';
+    : 'Привет, я Данил Шубин, дизайнер-разработчик.';
   const messages={
     hero:greeting,
-    websites:'Это мои сайты. Нажми на любое превью, чтобы открыть проект целиком в новой вкладке.',
+    websites:'Открой «Весёлого Ежа» и листай вниз. Маскот проведёт тебя по семи разделам предложения.',
     cards:'Здесь карточки для маркетплейсов. Выбери категорию или открой карточку, и я расскажу о её оформлении.',
+    motion:'Для Chromatic я придумал пластинку, которая меняет форму в ритме букв. Разверни афишу и потяни вбок, чтобы перемотать анимацию.',
+    lego:'Я собрал из LEGO камеру, ретрокомпьютер и ракету. Разверни ролик и потяни вбок, чтобы рассмотреть, как они превращаются друг в друга.',
+    pingPong:'Здесь ритм задаёт мяч. Проследи за белой линией стола. Она делит табло на две половины перед матчболом.',
+    kitkat:'Идея пришла из рабочих чатов. Два восклицательных знака превращаются в кнопку паузы, а потом в две палочки KitKat.',
+    iris:'Для IRIS 50 я собрал диафрагму из девяти лепестков. В середине ролика видно, как они сходятся в крошечное отверстие.',
+    kick:'Я придумал этот сэмплер и собрал его в Blender. Свет под клавишами показывает ритм даже без звука.',
+    aura:'Для Terre d’Hermès я поставил флакон на песчаник. Посмотри, как по-разному свет скользит по матовой крышке и зеркальному металлу.',
+    nike:'Я разобрал Air Max 1 на четыре слоя. Сначала отходит протектор, затем из окна в подошве выдвигается воздушная вставка.',
     misc:'Здесь частицы, связи, ткань, линза и 3D-локация. Эти эффекты можно добавить на сайт или в приложение.',
     kinetic:'Потяни точку в UX/UI. Она потянет соседние, а затем надпись вернётся на место. На телефоне нажми «Попробовать».',
     particle:'Проведи курсором по имени, чтобы рассыпать частицы. Убери курсор, и они соберутся обратно. На телефоне нажми «Попробовать».',
@@ -41,6 +49,14 @@
     ['particle',document.getElementById('particle-text')],
     ['websites',document.getElementById('websites')],
     ['cards',document.getElementById('cards')],
+    ['lego',document.getElementById('lego')],
+    ['pingPong',document.getElementById('ping-pong')],
+    ['kitkat',document.getElementById('kitkat')],
+    ['iris',document.getElementById('iris')],
+    ['kick',document.getElementById('kick')],
+    ['motion',document.getElementById('motion')],
+    ['nike',document.getElementById('nike')],
+    ['aura',document.getElementById('aura')],
     ['misc',document.getElementById('misc')],
     ['hero',document.querySelector('.hero-sequence')]
   ].filter(([,element])=>element);
@@ -82,7 +98,7 @@
       pendingSpeech={value,withChoices,withContact}; return;
     }
     pendingSpeech=null;
-    if(!introduced && !value.startsWith('Привет, я Данил.')) value='Привет, я Данил. '+value;
+    if(!introduced && value!==greeting) value='Привет, я Данил. '+value;
     introduced=true;
     stop(); currentText=value; showChoices=withChoices; showContact=withContact;
     bubble.hidden=false; avatar.setAttribute('aria-expanded','true');
@@ -112,11 +128,10 @@
     if(contact) contact.hidden=true;
     avatar.setAttribute('aria-expanded','false');
   }
-  function sayContext(key) {
+  function sayContext(key, automatic=false) {
     if(!messages[key]) return;
-    let value=messages[key];
-    if(!introduced && key!=='hero') value=greeting+'\n\n'+value;
-    say(value,['hero','websites','cards'].includes(key) || sandboxPage && key==='misc',key==='footer');
+    const withChoices=(!automatic && ['hero','websites'].includes(key)) || key==='cards' || (sandboxPage && key==='misc');
+    say(messages[key],withChoices,key==='footer');
   }
   function updateContext() {
     contextFrame=0;
@@ -124,9 +139,9 @@
     const next=detectContext();
     if(next===currentContext) return;
     close(); currentContext=next; host.dataset.section=next;
-    if(!next || muted || sandboxPage) return;
+    if(!next || muted || sandboxPage || ['motion','lego','pingPong','kitkat','aura','nike','iris','kick'].includes(next)) return;
     contextTimer=setTimeout(()=> {
-      if(!muted && !document.hidden && !dialog?.open && detectContext()===next) sayContext(next);
+      if(!muted && !document.hidden && !dialog?.open && detectContext()===next) sayContext(next,true);
     },600);
   }
   function requestContext() {
@@ -170,7 +185,7 @@
     if(topic==='help') {
       say(sandboxPage
         ? 'Двигай мышью или потяни эффект. На телефоне нажми «Попробовать» у эффекта, а в Backrooms просто коснись портала. Нажми на мою голову, если нужна подсказка о текущем эффекте.'
-        : 'Сайты открываются по нажатию на превью. Карточки можно рассмотреть крупнее. Эффекты находятся на отдельной странице «Песочница», ссылка есть в меню.'); return;
+        : 'Нажми на превью, чтобы открыть работу. В Motion и 3D разверни ролик и потяни вбок для перемотки.'); return;
     }
     document.getElementById(topic)?.scrollIntoView({behavior:document.documentElement.dataset.motion==='off'?'auto':'smooth'});
     sayContext(topic);

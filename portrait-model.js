@@ -329,7 +329,7 @@ class ModelPortrait {
 
 async function initialize() {
   const asset = await modelPromise;
-  for (const canvas of document.querySelectorAll('[data-portrait]')) {
+  for (const canvas of document.querySelectorAll('canvas[data-portrait]')) {
     try {
       const portrait=new ModelPortrait(canvas,asset.scene.clone(true));
       canvas.portrait=portrait;
@@ -366,6 +366,6 @@ function revealFallback() {
 }
 initialize().catch(error=> {
   console.warn('Supplied model unavailable',error);
-  document.querySelectorAll('[data-portrait]').forEach(c=>c.dataset.ready='false');
+  document.querySelectorAll('canvas[data-portrait]').forEach(c=>c.dataset.ready='false');
   revealFallback();
 });

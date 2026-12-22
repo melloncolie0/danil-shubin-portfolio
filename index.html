@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Danil Shubin, Full stack дизайнер. Сайты, карточки товаров и интерактивные эксперименты.">
-  <title>Danil Shubin | Full stack дизайнер</title>
+  <meta name="description" content="Данил Шубин, дизайнер-разработчик. Проектирую интерфейсы, разрабатываю сайты, создаю анимацию и 3D-графику.">
+  <title>Данил Шубин | Дизайнер-разработчик</title>
   <script>
     if (['#misc', '#particle-text', '#kinetic', '#metal-cloth', '#glass-lens', '#scene-portal'].includes(location.hash)) {
       location.replace(new URL('sandbox.html' + location.hash, location.href).href);
@@ -35,21 +35,23 @@
   <link rel="stylesheet" href="vendor/display-fonts.css?v=2">
   <link rel="stylesheet" href="styles.css?v=8">
   <link rel="stylesheet" href="vendor/hero-stroke.css?v=1">
-  <link rel="stylesheet" href="hero.css?v=6">
-  <link rel="stylesheet" href="orbit.css?v=6">
+  <link rel="stylesheet" href="hero.css?v=10">
+  <link rel="stylesheet" href="orbit.css?v=9">
   <link rel="stylesheet" href="head.css?v=4">
+  <link rel="stylesheet" href="showcase.css?v=14">
   <script src="vendor/motion.js" defer></script>
-  <script src="app.js?v=9" defer></script>
-  <script src="orbit.js?v=6" defer></script>
+  <script src="app.js?v=21" defer></script>
+  <script src="orbit.js?v=8" defer></script>
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js"}}</script>
-  <script src="portrait-model.js?v=3" type="module"></script>
-  <script src="assistant.js?v=23" defer></script>
+  <script src="portrait-model.js?v=4" type="module"></script>
+  <script src="assistant.js?v=40" defer></script>
+  <script src="showcase.js?v=14" type="module"></script>
 </head>
 <body class="portfolio-page">
   <a class="skip-link" href="#main">К работам</a>
   <header class="header shell">
     <a class="identity" href="./" aria-label="DANIL SHUBIN, главная"><img class="identity-logo" src="media/ds-logo.png" alt="Danil Shubin" width="242" height="106"></a>
-    <nav aria-label="Основная навигация"><a href="#websites">Сайты</a><a href="#cards">Карточки</a><a href="sandbox.html">Песочница</a></nav>
+    <nav aria-label="Основная навигация"><a href="#websites">Сайты</a><a href="#cards">Карточки</a><a href="#motion">Motion</a><a href="#aura">3D</a></nav>
     <button type="button" class="motion-toggle" aria-label="Выключить анимацию" aria-pressed="true"><span class="motion-label">Анимация</span><span class="toggle-track" aria-hidden="true"><span></span></span></button>
   </header>
   <main id="main">
@@ -57,36 +59,94 @@
       <div class="hero">
         <div class="hero-inner shell">
           <div class="hero-composition">
-            <h1 id="hero-title" aria-label="Full stack дизайнер"><span class="headline-mask"><span class="headline-line"><span class="headline-original">FULL STACK</span></span></span><span class="headline-mask"><span class="headline-line designer-line"><span class="headline-original">дизайнер</span></span></span></h1>
-            <div class="hero-skills" role="group" aria-label="Навыки Full stack дизайнера">
-              <ul class="skill-row">
-                <li class="hero-skill" tabindex="0"><span class="skill-face">UX/UI</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">web design</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">инфографика</span></li>
-              </ul>
-              <ul class="skill-row">
-                <li class="hero-skill" tabindex="0"><span class="skill-face">Figma</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">прототипирование</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">дизайн-системы</span></li>
-              </ul>
-              <ul class="skill-row">
-                <li class="hero-skill" tabindex="0"><span class="skill-face">HTML/CSS</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">JavaScript</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">motion</span></li>
-              </ul>
-              <ul class="skill-row">
-                <li class="hero-skill" tabindex="0"><span class="skill-face">AI</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">usability</span></li>
-                <li class="hero-skill" tabindex="0"><span class="skill-face">vibecoding</span></li>
-              </ul>
+            <h1 id="hero-title" aria-label="Данил Шубин, дизайнер-разработчик">
+              <span class="headline-mask"><span class="headline-line"><span class="headline-original">FULL STACK</span></span></span>
+              <button type="button" class="role-switch" aria-label="Инструменты разработчика" aria-pressed="false" aria-controls="hero-skills hero-tools">
+                <span class="role-face design-face" aria-hidden="true">
+                  <span class="headline-line designer-line"><span class="headline-original">дизайнер</span></span>
+                  <svg class="role-symbol" viewBox="0 0 56 40"><path d="m11 36 6-22 13-3 6-7 8 8-7 6-3 13zM11 36l10-10M30 11l7 7"/><circle cx="24" cy="23" r="4"/></svg>
+                </span>
+                <span class="role-face dev-face" aria-hidden="true">
+                  <span>разработчик</span>
+                  <svg class="role-symbol" viewBox="0 0 56 40"><path d="M15 10 4 20l11 10M41 10l11 10-11 10M33 3 23 37"/></svg>
+                </span>
+              </button>
+            </h1>
+            <div class="hero-skills" id="hero-skills" role="group" aria-label="Навыки">
+              <div class="skill-set design-skills">
+                <ul class="skill-row">
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">UX/UI</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">веб-дизайн</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">прототипы</span></li>
+                </ul>
+                <ul class="skill-row">
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">дизайн-системы</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">типографика</span></li>
+                </ul>
+                <ul class="skill-row">
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">инфографика</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">motion</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">3D</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">AI-графика</span></li>
+                </ul>
+              </div>
+              <div class="skill-set dev-skills" inert>
+                <ul class="skill-row">
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">HTML</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">CSS</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">JavaScript</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">React</span></li>
+                </ul>
+                <ul class="skill-row">
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">адаптивная вёрстка</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">Git</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">API</span></li>
+                </ul>
+                <ul class="skill-row">
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">GSAP</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">Three.js</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">WebGL</span></li>
+                  <li class="hero-skill" tabindex="0"><span class="skill-face">Canvas</span></li>
+                </ul>
+              </div>
             </div>
-            <div class="orbit-stage" role="group" aria-label="Инструменты дизайнера" aria-describedby="orbit-help">
-              <button type="button" class="orbit-icon" data-orbit-icon="figma" aria-label="Переместить Figma" style="--orbit-glow:#ff777b"><img src="media/orbit/figma.webp" alt="" width="512" height="512" draggable="false"><span class="orbit-label" aria-hidden="true">Figma</span></button>
-              <button type="button" class="orbit-icon" data-orbit-icon="framer" aria-label="Переместить Framer" style="--orbit-glow:#8180ff"><img src="media/orbit/framer.webp" alt="" width="512" height="512" draggable="false"><span class="orbit-label" aria-hidden="true">Framer</span></button>
-              <button type="button" class="orbit-icon" data-orbit-icon="illustrator" aria-label="Переместить Illustrator" style="--orbit-glow:#ffa928"><img src="media/orbit/illustrator.webp" alt="" width="512" height="512" draggable="false"><span class="orbit-label" aria-hidden="true">Illustrator</span></button>
-              <button type="button" class="orbit-icon" data-orbit-icon="photoshop" aria-label="Переместить Photoshop" style="--orbit-glow:#35bcff"><img src="media/orbit/photoshop.webp" alt="" width="512" height="512" draggable="false"><span class="orbit-label" aria-hidden="true">Photoshop</span></button>
-              <button type="button" class="orbit-icon" data-orbit-icon="blender" aria-label="Переместить Blender" style="--orbit-glow:#ff9526"><img src="media/orbit/blender.webp" alt="" width="512" height="512" draggable="false"><span class="orbit-label" aria-hidden="true">Blender</span></button>
-              <button type="button" class="orbit-icon" data-orbit-icon="after-effects" aria-label="Переместить After Effects" style="--orbit-glow:#a595ff"><img src="media/orbit/after-effects.webp" alt="" width="512" height="512" draggable="false"><span class="orbit-label" aria-hidden="true">After Effects</span></button>
+            <div class="orbit-stage" id="hero-tools" role="group" aria-label="Инструменты дизайнера" aria-describedby="orbit-help">
+              <button type="button" class="orbit-icon" data-orbit-icon="figma" aria-label="Переместить Figma" style="--design-glow:#ff777b;--dev-glow:#fcde41">
+                <img class="design-tool" src="media/orbit/figma.webp" alt="" width="512" height="512" draggable="false"><img class="dev-tool" src="media/orbit/javascript.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true" data-design="Figma" data-dev="JavaScript">Figma</span>
+              </button>
+              <button type="button" class="orbit-icon" data-orbit-icon="gemini" aria-label="Переместить Gemini" style="--design-glow:#599eff">
+                <img src="media/orbit/gemini.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true">Gemini</span>
+              </button>
+              <button type="button" class="orbit-icon" data-orbit-icon="photoshop" aria-label="Переместить Photoshop" style="--design-glow:#35bcff;--dev-glow:#ff642a">
+                <img class="design-tool" src="media/orbit/photoshop.webp" alt="" width="512" height="512" draggable="false"><img class="dev-tool" src="media/orbit/html.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true" data-design="Photoshop" data-dev="HTML">Photoshop</span>
+              </button>
+              <button type="button" class="orbit-icon design-only" data-orbit-icon="after-effects" aria-label="Переместить After Effects" style="--design-glow:#a595ff">
+                <img src="media/orbit/after-effects.webp" alt="" width="512" height="512" draggable="false">
+                <span class="orbit-label" aria-hidden="true">After Effects</span>
+              </button>
+              <button type="button" class="orbit-icon" data-orbit-icon="gpt" aria-label="Переместить GPT" style="--design-glow:#c0eee4">
+                <img src="media/orbit/gpt.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true">GPT</span>
+              </button>
+              <button type="button" class="orbit-icon" data-orbit-icon="illustrator" aria-label="Переместить Illustrator" style="--design-glow:#ffa928;--dev-glow:#71a5ff">
+                <img class="design-tool" src="media/orbit/illustrator.webp" alt="" width="512" height="512" draggable="false"><img class="dev-tool" src="media/orbit/css.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true" data-design="Illustrator" data-dev="CSS">Illustrator</span>
+              </button>
+              <button type="button" class="orbit-icon design-only" data-orbit-icon="blender" aria-label="Переместить Blender" style="--design-glow:#ff9526">
+                <img src="media/orbit/blender.webp" alt="" width="512" height="512" draggable="false">
+                <span class="orbit-label" aria-hidden="true">Blender</span>
+              </button>
+              <button type="button" class="orbit-icon" data-orbit-icon="claude" aria-label="Переместить Claude" style="--design-glow:#ff8651">
+                <img src="media/orbit/claude.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true">Claude</span>
+              </button>
+              <button type="button" class="orbit-icon" data-orbit-icon="framer" aria-label="Переместить Framer" style="--design-glow:#8180ff;--dev-glow:#ff6142">
+                <img class="design-tool" src="media/orbit/framer.webp" alt="" width="512" height="512" draggable="false"><img class="dev-tool" src="media/orbit/git.webp" alt="" width="256" height="256" draggable="false">
+                <span class="orbit-label" aria-hidden="true" data-design="Framer" data-dev="Git">Framer</span>
+              </button>
               <p class="orbit-help" id="orbit-help">Иконки можно свободно перетаскивать мышкой или пальцем. С клавиатуры используйте стрелки. Enter или Escape возвращает иконку на орбиту.</p>
               <p class="orbit-help orbit-status" role="status" aria-live="polite" aria-atomic="true"></p>
             </div>
@@ -99,6 +159,24 @@
     <section class="websites-section section shell" id="websites" aria-labelledby="websites-title">
       <div class="section-heading"><h2 id="websites-title">Сайты</h2></div>
       <div class="website-grid">
+        <a class="website-work studio-work" href="sites/reshim/" target="_blank" rel="noopener noreferrer" aria-label="Сайт сервиса «РЕШИМ». Сделано в студии Brainlook. Открыть в новой вкладке">
+          <div class="website-canvas"><div class="website-arrangement"><img class="website-shot" src="media/reshim-desktop.jpg" alt="Сайт сервиса «РЕШИМ»" width="1440" height="810" loading="lazy" decoding="async"></div></div>
+          <div class="work-caption">
+            <h3>РЕШИМ</h3><p>Личный ассистент</p>
+            <p class="studio-credit">Сделано в студии <span>Brainlook</span></p>
+          </div>
+        </a>
+        <a class="website-work studio-work" href="sites/brainlook/" target="_blank" rel="noopener noreferrer" aria-label="Интерактивное коммерческое предложение Brainlook для сыроварни «Весёлый Ёж». Сделано в студии Brainlook. Открыть в новой вкладке">
+          <div class="website-canvas"><div class="website-arrangement"><img class="website-shot" src="media/brainlook-desktop.jpg" alt="Интерактивное коммерческое предложение Brainlook для сыроварни «Весёлый Ёж»" width="1440" height="810" loading="lazy" decoding="async"></div></div>
+          <div class="work-caption">
+            <h3>Весёлый Ёж</h3><p>Интерактивное КП</p>
+            <p class="studio-credit">Сделано в студии <span>Brainlook</span></p>
+          </div>
+        </a>
+        <a class="website-work" href="sites/opushka/" target="_blank" rel="noopener noreferrer" aria-label="Открыть концепт сайта Опушка в новой вкладке">
+          <div class="website-canvas"><div class="website-arrangement"><img class="website-shot" src="media/opushka-desktop.jpg" alt="Концепт сайта каркасных домов Опушка" width="1440" height="810" loading="lazy" decoding="async"></div></div>
+          <div class="work-caption"><h3>Опушка</h3><p>Каркасные дома, концепт</p></div>
+        </a>
         <a class="website-work" href="sites/host/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт Константина Цыганкова в новой вкладке">
           <div class="website-canvas"><div class="website-arrangement"><img class="website-shot" src="media/host-desktop.jpg?v=5" alt="Сайт ведущего Константина Цыганкова" width="1265" height="712" loading="lazy" decoding="async"></div></div>
           <div class="work-caption"><h3>Константин Цыганков</h3><p>Ведущий мероприятий</p></div>
@@ -139,7 +217,140 @@
       <div class="gallery-more"><button class="pill secondary tactile" id="show-all" type="button">Все работы</button></div>
       <noscript><p>Для переключения категорий включите JavaScript. <a href="media/card-12-large.webp">Посмотреть одну из работ</a>.</p></noscript>
     </section>
-
+    <section class="section shell showcase" id="motion" aria-labelledby="motion-title">
+      <div class="section-heading"><h2 id="motion-title">Motion</h2></div>
+      <article class="film" id="chromatic">
+        <button class="film-cover" type="button" aria-label="Развернуть афишу Chromatic" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <canvas class="print-layer"></canvas>
+            <canvas class="vinyl-layer"></canvas>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>Chromatic</h3><p>Концепт афиши фестиваля электронной музыки</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть проект" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="film" id="lego">
+        <button class="film-cover" type="button" aria-label="Развернуть ролик LEGO" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none"
+              data-src="media/lego.mp4?v=3" data-poster="media/lego.webp?v=3"
+              data-portrait="media/lego-mobile.mp4?v=3" data-portrait-poster="media/lego-mobile.webp?v=3"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>LEGO</h3><p>Три модели в одном 3D-цикле</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть LEGO" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="film dual-film" id="ping-pong">
+        <button class="film-cover" type="button" aria-label="Развернуть ролик PING PONG" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none" data-duration="15"
+              data-src="media/ping-pong.mp4?v=1" data-poster="media/ping-pong.webp?v=1"
+              data-portrait="media/ping-pong-mobile.mp4?v=1" data-portrait-poster="media/ping-pong-mobile.webp?v=1"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>PING PONG</h3><p>Заставка турнира</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть PING PONG" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="film dual-film" id="kitkat">
+        <button class="film-cover" type="button" aria-label="Развернуть рекламу KitKat" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none" data-duration="16"
+              data-src="media/kitkat.mp4?v=2" data-poster="media/kitkat.webp?v=2"
+              data-portrait="media/kitkat-mobile.mp4?v=2" data-portrait-poster="media/kitkat-mobile.webp?v=2"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>KitKat</h3><p>Рекламный концепт</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть KitKat" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="section shell showcase" id="aura" aria-labelledby="three-title">
+      <div class="section-heading" id="terre">
+        <h2 id="three-title">3D</h2>
+      </div>
+      <article class="film" id="perfume">
+        <button class="film-cover" type="button" aria-label="Развернуть ролик Terre d’Hermès" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none" data-duration="8" data-src="media/terre.mp4?v=2" data-poster="media/terre.webp?v=2"
+              data-portrait="media/terre-mobile.mp4?v=2" data-portrait-poster="media/terre-mobile.webp?v=2"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>Terre d’Hermès</h3><p>Eau de toilette · 3D-концепт</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть Terre d’Hermès" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="film dual-film" id="nike">
+        <button class="film-cover" type="button" aria-label="Развернуть ролик Nike Air Max 1" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none" data-duration="8"
+              data-src="media/nike.mp4?v=1" data-poster="media/nike.webp?v=1"
+              data-portrait="media/nike-mobile.mp4?v=1" data-portrait-poster="media/nike-mobile.webp?v=1"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>Nike Air Max 1</h3><p>Конструкция кроссовка</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть Nike Air Max 1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="film dual-film" id="iris">
+        <button class="film-cover" type="button" aria-label="Развернуть ролик IRIS 50" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none" data-duration="10"
+              data-src="media/iris.mp4?v=1" data-poster="media/iris.webp?v=1"
+              data-portrait="media/iris-mobile.mp4?v=1" data-portrait-poster="media/iris-mobile.webp?v=1"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>IRIS 50</h3><p>Механика объектива</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть IRIS 50" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="film dual-film" id="kick">
+        <button class="film-cover" type="button" aria-label="Развернуть ролик KICK 08" aria-haspopup="dialog">
+          <span class="artboard" aria-hidden="true">
+            <video muted loop playsinline preload="none" data-duration="8"
+              data-src="media/kick.mp4?v=1" data-poster="media/kick.webp?v=1"
+              data-portrait="media/kick-mobile.mp4?v=1" data-portrait-poster="media/kick-mobile.webp?v=1"></video>
+          </span>
+        </button>
+        <div class="work-caption">
+          <div><h3>KICK 08</h3><p>3D-концепт сэмплера</p></div>
+          <div class="film-controls">
+            <button class="film-play" type="button" aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button class="film-expand" type="button" aria-label="Развернуть KICK 08" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </section>
     </div>
   </main>
   <footer class="footer shell">
@@ -148,6 +359,18 @@
     <a href="#hero-title" class="back-top">Наверх</a>
   </footer>
 
+  <dialog class="screening" aria-labelledby="film-title">
+    <div class="screening-bar">
+      <h2 id="film-title">Chromatic</h2>
+      <button type="button" class="screening-close" aria-label="Закрыть проект"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <div class="screening-art" tabindex="0" role="group" aria-label="Афиша Chromatic. Тяни пластинку влево или вправо для перемотки. Пробел ставит анимацию на паузу."></div>
+    <div class="screening-bar">
+      <button type="button" class="screening-play">Пауза</button>
+      <input type="range" class="film-seek" aria-label="Позиция в анимации" min="0" max="12" step="0.01" value="0">
+      <output class="film-time" aria-hidden="true">00:00 / 00:12</output>
+    </div>
+  </dialog>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-shell">
       <div class="lightbox-top"><div><p id="lightbox-category"></p><h2 id="lightbox-title"></h2></div><button type="button" class="round-button close-lightbox" aria-label="Закрыть просмотр"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
@@ -163,7 +386,7 @@
       <button type="button" class="assistant-close" aria-label="Закрыть подсказку">×</button>
       <p class="assistant-text" aria-hidden="true"></p>
       <p class="assistant-live" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div class="assistant-choices" hidden><button type="button" data-assistant-topic="websites">Сайты</button><button type="button" data-assistant-topic="cards">Карточки</button><a href="sandbox.html">Песочница</a><button type="button" data-assistant-topic="help">Как смотреть</button></div>
+      <div class="assistant-choices" hidden><button type="button" data-assistant-topic="websites">Сайты</button><button type="button" data-assistant-topic="cards">Карточки</button><button type="button" data-assistant-topic="motion">Motion</button><button type="button" data-assistant-topic="aura">3D</button><button type="button" data-assistant-topic="help">Как смотреть</button></div>
       <a class="assistant-contact" href="https://t.me/melloncolie2" target="_blank" rel="noopener noreferrer" hidden>Написать в Telegram</a>
     </div>
     <button type="button" class="assistant-avatar" aria-label="Открыть помощника" aria-expanded="false" aria-controls="assistant-bubble"><img src="media/head/tripo-poster.jpg" alt="" aria-hidden="true"><canvas data-portrait aria-hidden="true"></canvas></button>

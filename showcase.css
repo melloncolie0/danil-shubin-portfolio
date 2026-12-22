@@ -1,0 +1,238 @@
+/* The cover and viewer use the same live artwork. */
+.showcase {
+  scroll-margin-top: -80px;
+  min-height: calc(100svh - 64px);
+}
+.film-cover, .screening-art {
+  position: relative;
+  background: #ff501b;
+  display: block;
+  aspect-ratio: 1.88;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.film-cover { cursor: zoom-in }
+.artboard, .artboard canvas, .artboard::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.artboard::after {
+  content: "";
+  opacity: .105;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 190 190' xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h190v190H0z'/%3E%3C/svg%3E");
+}
+.film .work-caption {
+  flex-direction: row;
+  align-items: center;
+  line-height: 1.45;
+  padding-right: clamp(100px, 10vw, 160px);
+}
+.film-controls { display: flex; gap: 8px }
+.film-controls button, .screening-close {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #555;
+  transition: color .25s, background .25s;
+}
+.film-controls svg, .screening-close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  width: 21px;
+  height: 21px;
+}
+.film-controls button:hover, .screening-close:hover {
+  background: var(--ink);
+  color: #000;
+}
+.portrait-assistant:is([data-section="motion"],[data-section="lego"],[data-section="pingPong"],[data-section="kitkat"],[data-section="kick"],[data-section="aura"],[data-section="nike"],[data-section="iris"]) .assistant-avatar {
+  width: 92px;
+  height: 116px;
+}
+.portrait-assistant:is([data-section="motion"],[data-section="lego"],[data-section="pingPong"],[data-section="kitkat"],[data-section="kick"],[data-section="aura"],[data-section="nike"],[data-section="iris"]) .assistant-bubble::after {right: 43px}
+html:has(.screening[open]) {overflow: hidden}
+.screening {
+  width: min(95vw, (100dvh - 144px) * 1.88);
+  max-width: none;
+  max-height: 100dvh;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+}
+.screening::backdrop { background: rgb(0 0 0 / .96) }
+.screening-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 68px;
+  justify-content: space-between;
+}
+.screening-bar h2 {
+  margin: 0;
+  font-size: clamp(16px,1.5vw,23px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+.screening-art {touch-action: none; cursor: ew-resize; user-select: none}
+.screening-art:active {cursor: grabbing}
+.screening-play {
+  font-size: 13px;
+  text-align: left;
+  min-width: 94px;
+  padding: 13px 0;
+  background: transparent;
+}
+.film-seek {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  accent-color: #ff501b;
+  cursor: pointer;
+}
+.film-time {
+  font: 14px/1.3 Consolas, monospace;
+  color: #ccc;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .showcase {scroll-margin-top: -45px}
+  .film .work-caption {flex-wrap: wrap; padding-right: 80px}
+  .film .work-caption p {max-width: 320px}
+  .portrait-assistant:is([data-section="motion"],[data-section="lego"],[data-section="pingPong"],[data-section="kitkat"],[data-section="kick"],[data-section="aura"],[data-section="nike"],[data-section="iris"]) .assistant-avatar {width: 76px; height: 96px}
+  .screening-bar {min-height: 58px; gap: 10px}
+  .screening-play {font-size: 11px; min-width: 77px}
+  .film-time {font-size: 12px}
+}
+@media (min-width: 960px) and (min-aspect-ratio: 7/5) {
+  .showcase {
+    display: grid;
+    align-content: start;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    row-gap: clamp(16px, 3svh, 32px);
+    max-width: min(1720px, max(960px, (100svh - 172px) * 1.88 + 2 * var(--gutter)));
+    scroll-margin-top: -96px;
+  }
+  .showcase .section-heading {margin: 0}
+  .film {display: contents}
+  .film-cover {grid-column: 1 / -1; grid-row: 2}
+  .film .work-caption {margin: 0; justify-self: end; padding: 0; gap: 2vw}
+  .film .work-caption h3 {font-size: clamp(18px, 1.5vw, 24px)}
+  .film .work-caption p {font-size: clamp(11px, .85vw, 14px)}
+}
+@media (max-height: 630px) and (orientation: portrait) {
+  .showcase {scroll-margin-top: -76px}
+  .showcase .section-heading {margin-bottom: 16px}
+  .film .work-caption {margin-top: 12px; gap: 8px}
+}
+@media (max-width: 630px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .film-cover, .screening-art {aspect-ratio: 4 / 5}
+  .screening {width: min(94vw, (100dvh - 126px) * .8)}
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .screening {width: min(94vw, (100dvh - 96px) * 1.88)}
+  .screening-bar {min-height: 46px}
+  .screening-close {width: 40px; height: 40px}
+}
+#perfume .film-cover, .screening.aura .screening-art {
+  aspect-ratio: 16 / 9;
+  background: #30160c;
+  user-select: none;
+}
+#terre {scroll-margin-top: clamp(16px, 4vh, 52px)}
+.screening.aura {width: min(95vw, (100dvh - 144px) * 16 / 9)}
+@media (min-width: 960px) and (min-aspect-ratio: 7/5) {
+  #aura {max-width: min(1720px, max(900px, (100svh - 172px) * 16 / 9 + 2 * var(--gutter)))}
+}
+@media (max-width: 630px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  #perfume .film-cover, .screening.aura .screening-art {aspect-ratio: 9 / 10}
+  .screening.aura {width: min(94vw, (100dvh - 126px) * .9)}
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .screening.aura {width: min(94vw, (100dvh - 96px) * 16 / 9)}
+}
+#perfume .artboard::after, .screening.aura .artboard::after,
+.film-controls [hidden], .screening.still .screening-bar:last-child {display: none}
+.screening.aura .film-seek {accent-color: #f48342}
+@media (min-width: 381px) and (max-width: 470px) {
+  .portfolio-page .header nav {gap: 10px}
+  .portfolio-page .header {gap: 9px}
+}
+
+
+.artboard video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 55% 70%;
+  background: #000;
+}
+#perfume video, .screening.aura video { object-position: center }
+
+/* Films with independent 16:9 and 4:5 cuts. */
+:is(#lego,.film.dual-film) {
+  display: block;
+  min-width: 0;
+  margin-top: clamp(52px, 6vw, 96px);
+  scroll-margin-top: 24px;
+  grid-column: 1 / -1;
+}
+:is(#lego,.film.dual-film) .film-cover, .screening.dual-film .screening-art {
+  aspect-ratio: 16 / 9;
+  background: #100e0f;
+}
+:is(#lego,.film.dual-film) video, .screening.dual-film video {object-fit: contain; object-position: center}
+:is(#lego,.film.dual-film) .artboard::after, .screening.dual-film .artboard::after {display: none}
+.screening.dual-film {width: min(95vw, (100dvh - 144px) * 16 / 9)}
+.screening.dual-film .film-seek {accent-color: #ed2828}
+.screening.dual-film h2 {margin-right: auto}
+@media (min-width: 960px) and (min-aspect-ratio: 7/5) {
+  :is(#lego,.film.dual-film) {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 3svh, 32px);
+    margin-top: clamp(32px, 4vw, 72px);
+  }
+  :is(#lego,.film.dual-film) .work-caption {order: -1}
+}
+@media (max-width: 630px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  :is(#lego,.film.dual-film) .film-cover, .screening.dual-film .screening-art {aspect-ratio: 4 / 5}
+  /* Keep the last film's anchor clear of the assistant's end-of-page trigger. */
+  #kick.film.dual-film {
+    min-height: calc(100svh - 210px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .screening.dual-film {width: min(94vw, (100dvh - 140px) * .8)}
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .screening.dual-film {width: min(94vw, (100dvh - 96px) * 16 / 9)}
+}
+@media (max-width: 760px) {
+  #aura .work-caption {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 10px;
+    padding-right: 74px;
+  }
+  #aura .film-controls {gap: 6px}
+  #aura .film-controls button {width: 42px; height: 42px}
+}
+@media (max-width: 380px) {
+  #aura .work-caption {padding-right: 56px; gap: 6px}
+  #aura .work-caption h3 {font-size: 16px; text-wrap: balance}
+  #aura .film-controls button {width: 40px; height: 40px}
+}
