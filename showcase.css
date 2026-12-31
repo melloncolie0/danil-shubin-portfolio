@@ -241,3 +241,8 @@ html:has(.screening[open]) {overflow: hidden}
 }
 /* The buttons follow the title, so the head in the corner never covers them. */
 .film .work-caption {justify-content: flex-start; column-gap: clamp(20px, 2.4vw, 44px)}
+
+#figma-forma .film-cover,.screening.forma .screening-art{aspect-ratio:16/9}
+.screening.forma{width:min(94vw,(100dvh - 140px)*16/9)}
+.forma-sound{background:none;color:inherit;border:0;cursor:pointer;font:inherit;font-size:12px;padding:5px}
+.forma-sound[aria-pressed=true]{color:#ad80ff;text-decoration:underline}

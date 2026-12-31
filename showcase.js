@@ -142,7 +142,15 @@ function setupFilm(film) {
     viewer.querySelector('h2').textContent = film.querySelector('h3').textContent;
     viewer.classList.toggle('aura', aura);
     viewer.classList.toggle('lego', film.id === 'lego');
-    viewer.classList.toggle('dual-film', dual && !aura);
+    viewer.classList.toggle('dual-film', (dual && !aura) || film.id === 'figma-forma');
+    viewer.classList.toggle('forma',film.id === 'figma-forma');
+    if (film.id === 'figma-forma') {
+      const audio = document.createElement('button');
+      audio.type='button'; audio.className='forma-sound'; audio.textContent='Звук';
+      audio.setAttribute('aria-pressed','false');
+      audio.onclick=()=>{clip.muted=!clip.muted; audio.setAttribute('aria-pressed',String(!clip.muted));};
+      viewerPlay.after(audio);
+    }
     describe();
     viewer.showModal();
     stage.append(board);
@@ -153,6 +161,7 @@ function setupFilm(film) {
   }
   function close() {
     drag = null;
+    if (film.id === 'figma-forma') {clip.muted=true; viewer.querySelector('.forma-sound')?.remove();}
     active = null;
     cover.append(board);
     resize();

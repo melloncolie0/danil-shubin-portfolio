@@ -31,6 +31,7 @@
       : 'Остановись на любой работе, и я скажу, что в ней посмотреть.',
     cards:'Здесь карточки для маркетплейсов. Выбери категорию или открой карточку, и я расскажу о её оформлении.',
     motion:'Для Chromatic я придумал пластинку, которая меняет форму в ритме букв. Разверни афишу и потяни вбок, чтобы перемотать анимацию.',
+    forma:'Один лепесток превращается в цветок, а из него вырастает айдентика фестиваля FORMA. Это мой независимый концепт для Figma.',
     lego:'Я собрал из LEGO камеру, ретрокомпьютер и ракету. Разверни ролик и потяни вбок, чтобы рассмотреть, как они превращаются друг в друга.',
     pingPong:'Здесь ритм задаёт мяч. Проследи за белой линией стола. Она делит табло на две половины перед матчболом.',
     kitkat:'Идея пришла из рабочих чатов. Два восклицательных знака превращаются в кнопку паузы, а потом в две палочки KitKat.',
@@ -68,6 +69,7 @@
     ['particle',document.getElementById('particle-text')],
     ['websites',document.getElementById('websites')],
     ['cards',document.getElementById('cards')],
+    ['forma',document.getElementById('figma-forma')],
     ['lego',document.getElementById('lego')],
     ['pingPong',document.getElementById('ping-pong')],
     ['kitkat',document.getElementById('kitkat')],
@@ -184,7 +186,7 @@
     const withChoices=(!automatic && ['hero','websites','cards'].includes(key)) || (sandboxPage && key==='misc');
     say(messages[key],withChoices,key==='footer' && !contactSection,filmSubjects[key] ? document.getElementById(filmSubjects[key]) : null);
   }
-  const filmSubjects={motion:'motion',lego:'lego',pingPong:'ping-pong',kitkat:'kitkat',iris:'iris',kick:'kick',aura:'aura',nike:'nike',footer:'contact-button'};
+  const filmSubjects={motion:'motion',forma:'figma-forma',lego:'lego',pingPong:'ping-pong',kitkat:'kitkat',iris:'iris',kick:'kick',aura:'aura',nike:'nike',footer:'contact-button'};
   function sayCard() { fades=false; say(cardText,false,false,dialog?.querySelector('#lightbox-image')); }
   function sayWork(work) {
     if(muted || document.hidden || dialog?.open || cardText) return;
@@ -232,7 +234,7 @@
     if(next===currentContext) return;
     if(keepsWork()) return;
     close(); currentContext=next; host.dataset.section=next;
-    if(!next || muted || sandboxPage || ['motion','lego','pingPong','kitkat','aura','nike','iris','kick'].includes(next)) return;
+    if(!next || muted || sandboxPage || ['motion','forma','lego','pingPong','kitkat','aura','nike','iris','kick'].includes(next)) return;
     if(next==='websites' && !hoverDevice.matches && works.length) return;
     contextTimer=setTimeout(()=> {
       if(!muted && !document.hidden && !dialog?.open && detectContext()===next) {
